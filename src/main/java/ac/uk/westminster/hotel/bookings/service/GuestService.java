@@ -12,4 +12,22 @@ public class GuestService {
     public List<Guest> getAllGuests() {
         return guestRepository.findAll();
     }
+    public Guest getGuestById(Long id) {
+        return guestRepository.findById(id)
+                .orElseThrow(() ->
+                        new NotFoundException("Guest not found with ID: " + id));
+    }
+    Guest existingGuest = getGuestById(id);
+
+        existingGuest.setName(updatedGuest.getName());
+        existingGuest.setEmail(updatedGuest.getEmail());
+        existingGuest.setPhoneNumber(updatedGuest.getPhoneNumber());
+
+        return guestRepository.save(existingGuest);
+
+    public void deleteGuest(Long id) {
+        getGuestById(id);
+        guestRepository.deleteById(id);
+    }
+
 }

@@ -13,4 +13,15 @@ public class BookingService {
     public List<Booking> getAllBookings() {
         return bookingRepository.findAll();
     }
+    public Booking getBookingById(Long id) {
+        return bookingRepository.findById(id)
+                .orElseThrow(() ->
+                        new NotFoundException(
+                                "Booking not found with ID: " + id));
+    }
+    public void deleteBooking(Long id) {
+        getBookingById(id);
+        bookingRepository.deleteById(id);
+    }
+
 }

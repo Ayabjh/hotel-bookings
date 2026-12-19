@@ -20,6 +20,13 @@ public class HotelService {
         return hotelRepository.findById(id)
                 .orElseThrow(() -> new HotelNotFoundException(id));
     }
+    public Hotel createHotel(Hotel hotel) {
+        return hotelRepository.save(hotel);
+    }
+    public void deleteHotel(Long id) {
+        getHotelById(id);
+        hotelRepository.deleteById(id);
+    }
 
 
 
