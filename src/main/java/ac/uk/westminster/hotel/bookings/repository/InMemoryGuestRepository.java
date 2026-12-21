@@ -1,28 +1,38 @@
+
 package ac.uk.westminster.hotel.bookings.repository;
 
-import ac.uk.westminster.hotel.bookings.model.Room;
+import  ac.uk.westminster.hotel.bookings.model.Guest;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Optional;
 
-public class InMemoryGuestRepository implements GuestRepository{
+@Repository
+public class InMemoryGuestRepository implements GuestRepository {
 
-    @override
-    public List<Room> findAll() {
-        return new ArrayList<>(rooms.values());
-    }
+    private final Map<Long, Guest> guests = new HashMap<Long, Guest>();
+
     @Override
-    public Optional<Room> findById(Long id) {
-        return Optional.ofNullable(rooms.get(id));
+    public List<Guest> findAll() {
+        return new ArrayList<Guest>(guests.values());
     }
+
     @Override
-    public Room save(Room room){
-        rooms.put(room.getId(), room);
-        return room;
+    public Optional<Guest> findById(Long id) {
+        return Optional.ofNullable(guests.get(id));
     }
+
+    @Override
+    public Guest save(Guest guest) {
+        guests.put(guest.getId(), guest);
+        return guest;
+    }
+
     @Override
     public void deleteById(Long id) {
-        rooms.remove(id);
+        guests.remove(id);
     }
 }

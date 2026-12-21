@@ -1,16 +1,21 @@
 package ac.uk.westminster.hotel.bookings.repository;
 import ac.uk.westminster.hotel.bookings.model.Room;
+import org.springframework.stereotype.Repository;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
+
 import java.util.*;
+
+
+@Repository
 
 public class InMemoryRoomRepository implements RoomRepository{
 
     private final Map<Long, Room> rooms = new HashMap<>();
 
-    @override
+    @Override
     public List<Room> findAll() {
         return new ArrayList<>(rooms.values());
     }

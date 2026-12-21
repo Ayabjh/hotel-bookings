@@ -1,8 +1,6 @@
 package ac.uk.westminster.hotel.bookings.exception;
-import
+import java.time.LocalDateTime;
 
-import java.time.LocalDate;
-import java.time.LocalDateTime;.java.time.LocalDateTime;
 
 public class ErrorResponse {
     private String message;

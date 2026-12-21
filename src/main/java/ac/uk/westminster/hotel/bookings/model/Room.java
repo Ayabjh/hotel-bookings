@@ -2,13 +2,13 @@ package ac.uk.westminster.hotel.bookings.model;
 
 public abstract class Room {
     private Long id;
-    private int Number;
+    private int number;
     private double nightlyRate;
 
 
-    public Room (Long id, int Number, double nightlyRate) {
+    public Room (Long id, int number, double nightlyRate) {
         this.id=id;
-        this.Number=Number;
+        this.number=number;
         this.nightlyRate=nightlyRate;
     }
 
@@ -17,8 +17,8 @@ public abstract class Room {
     public Long getId() {return id;}
     public void setId(Long id) {this.id = id;}
 
-    public int getNumber() {return Number;}
-    public void setNumber(int number) {this.Number = number;}
+    public int getNumber() {return number;}
+    public void setNumber(int number) {this.number = number;}
 
     public double getNightlyRate() {return nightlyRate;}
     public void setNightlyRate(double nightlyRate) {this.nightlyRate = nightlyRate;}

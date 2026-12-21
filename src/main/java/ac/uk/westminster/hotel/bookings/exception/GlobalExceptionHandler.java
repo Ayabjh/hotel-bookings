@@ -1,5 +1,8 @@
 package ac.uk.westminster.hotel.bookings.exception;
-
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ControllerAdvice;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 
 @ControllerAdvice
 public class GlobalExceptionHandler {
@@ -8,7 +11,7 @@ public class GlobalExceptionHandler {
     public ResponseEntity <ErrorResponse> handleNotFound(NotFoundException ex){
         return ResponseEntity
                 .status(HttpStatus.NOT_FOUND)
-                .BODY(new ErrorResponse (ex.getMessage(),404));
+                .body(new ErrorResponse (ex.getMessage(),404));
     }
 
 

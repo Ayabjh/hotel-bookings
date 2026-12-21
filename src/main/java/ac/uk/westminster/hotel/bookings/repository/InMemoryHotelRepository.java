@@ -1,9 +1,17 @@
 package ac.uk.westminster.hotel.bookings.repository;
-import java.util.*;
+import ac.uk.westminster.hotel.bookings.model.Hotel;
+import org.springframework.stereotype.Repository;
 
-public class InMemoryHotelRepository implements GuestRepository {
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
 
-    public final Map <Long,Hotel>hotels = new HashMap<>();
+@Repository
+public class InMemoryHotelRepository implements HotelRepository {
+
+    private final Map <Long,Hotel>hotels = new HashMap<>();
 
 
     @Override
@@ -24,4 +32,4 @@ public class InMemoryHotelRepository implements GuestRepository {
         hotels.remove(id);
     }
 }
-}
+
