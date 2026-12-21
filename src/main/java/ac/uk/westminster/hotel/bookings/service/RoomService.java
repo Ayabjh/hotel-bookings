@@ -36,6 +36,7 @@ public class RoomService {
         Room existingRoom = getRoomById(id);
 
         existingRoom.setNumber(updatedRoom.getNumber());
+        existingRoom.setNightlyRate(updatedRoom.getNightlyRate());
 
         return roomRepository.save(existingRoom);
     }
@@ -44,4 +45,5 @@ public class RoomService {
         getRoomById(id);
         roomRepository.deleteById(id);
     }
+
 }

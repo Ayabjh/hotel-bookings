@@ -23,10 +23,12 @@ public class RoomController {
     public ResponseEntity<List<Room>> getAllRooms() {
         return ResponseEntity.ok(roomService.getAllRooms());
     }
+
     @GetMapping("/{id}")
     public ResponseEntity<Room> getRoomById(@PathVariable Long id) {
         return ResponseEntity.ok(roomService.getRoomById(id));
     }
+
     @PostMapping
     public ResponseEntity<Room> createGuest(@RequestBody Room room) {
         return ResponseEntity.status(HttpStatus.CREATED)
@@ -39,12 +41,13 @@ public class RoomController {
         return ResponseEntity.noContent().build();
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Room> updateRoom(@PathVariable Long id,@RequestBody Room room) {
+        return ResponseEntity.ok(roomService.updateRoom(id, room));
 
-
-
-
-
-
-
-
+    }
 }
+
+
+
+

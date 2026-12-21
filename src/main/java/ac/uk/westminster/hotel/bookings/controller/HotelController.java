@@ -37,5 +37,13 @@ public class HotelController {
         hotelService.deleteHotel(id);
         return ResponseEntity.noContent().build();
     }
+    @PutMapping("/{id}")
+    public ResponseEntity<Hotel> updateHotel(
+            @PathVariable Long id,@RequestBody Hotel hotel) {
+        return ResponseEntity.ok(hotelService.updateHotel(id, hotel));
+
+
+    }
+
 
 }

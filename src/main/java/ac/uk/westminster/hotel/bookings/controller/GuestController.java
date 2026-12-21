@@ -38,4 +38,11 @@ public class GuestController {
         return ResponseEntity.noContent().build();
     }
 
+    @PutMapping("/{id}")
+    public ResponseEntity<Guest> updateGuest(
+            @PathVariable Long id,
+            @RequestBody Guest guest) {
+
+        return ResponseEntity.ok(guestService.updateGuest(id, guest));
+    }
 }

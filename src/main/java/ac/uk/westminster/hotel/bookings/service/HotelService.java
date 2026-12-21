@@ -32,7 +32,7 @@ public class HotelService {
         return hotelRepository.save(hotel);
     }
 
-    public Hotel updatehotel(Long id, Hotel updatedHotel) {
+    public Hotel updateHotel(Long id, Hotel updatedHotel) {
         Hotel existingHotel = getHotelById(id);
 
         existingHotel.setName(updatedHotel.getName());
