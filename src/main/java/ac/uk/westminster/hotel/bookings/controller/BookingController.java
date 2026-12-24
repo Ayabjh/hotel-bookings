@@ -43,4 +43,13 @@ public class BookingController {
 
 
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Booking> updateBooking(
+            @PathVariable Long id, @RequestBody Booking booking) {
+        return ResponseEntity.ok(bookingService.updateBooking(id, booking));
+
+
+    }
+
 }
