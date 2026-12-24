@@ -13,6 +13,18 @@ public class InMemoryHotelRepository implements HotelRepository {
 
     private final Map <Long,Hotel>hotels = new HashMap<>();
 
+    public InMemoryHotelRepository() {
+
+        save(new Hotel(1L, "The Lantern House", "London"));
+        save(new Hotel(2L, "Geneva Marriot Hoytel", "Manchester"));
+        save(new Hotel(3L, "La Mamounia", "Birmingham"));
+        save(new Hotel(4L, "The classic Regency", "Oxford"));
+        save(new Hotel(5L, "The imperial Retreat", "Liverpool"));
+        save(new Hotel(4L, "Grandiose Heaven", "Oxford"));
+        save(new Hotel(5L, "Seaside Hotel", "Liverpool"));
+
+    }
+
 
     @Override
     public List<Hotel> findAll() {
